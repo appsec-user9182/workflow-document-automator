@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Enterprise Cloud Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: rgba(17, 24, 39, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+      --primary: #4f46e5;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at top right, rgba(79, 70, 229, 0.15) 0%, transparent 60%);
+    }
+    .console-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      backdrop-filter: blur(12px);
+    }
+    header {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+    p.desc { font-size: 0.85rem; color: var(--text-muted); }
+    .form-group {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    input[type="text"], select {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    }
+    .checkbox-group {
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+    button.btn {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s;
+      margin-top: 10px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    button.btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .badge-bar {
+      display: inline-flex;
+      background: rgba(79, 70, 229, 0.1);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      color: #818cf8;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .result-alert {
+      margin-top: 20px;
+      padding: 12px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="console-container">
+    <header>
+      <span class="badge-bar">SECURE OFF-GRID TEST</span>
+      <h1>Cloud Security Console</h1>
+      <p class="desc">Deterministic extension tracking mock playground</p>
+    </header>
+
+    <form id="mock-form" onsubmit="event.preventDefault(); document.getElementById('success-msg').style.display = 'block';">
+      <div class="form-group">
+        <label for="input-query">Target IP / DNS Query</label>
+        <input type="text" id="input-query" placeholder="e.g. 192.168.1.1 or api.security.local" required>
+      </div>
+
+      <div class="form-group">
+        <label for="select-level">Threat Mitigation Strategy</label>
+        <select id="select-level">
+          <option value="allow">Audit Only (Allow Traffic)</option>
+          <option value="quarantine">Quarantine & Verify (MFA)</option>
+          <option value="block">Absolute Network Isolation (Block)</option>
+        </select>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <input type="checkbox" id="check-log" checked>
+        <label for="check-log" style="text-transform: none; font-size: 0.85rem; cursor: pointer;">Enable Deep Packet TLS Decryption Logging</label>
+      </div>
+
+      <button type="submit" class="btn" id="btn-submit">Apply Security Ruleset</button>
+    </form>
+
+    <div class="result-alert" id="success-msg">
+      ✓ Threat strategy successfully updated in network schema!
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflow Document Automator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-dot"></span>
+        <h1>Workflow Automator</h1>
+      </div>
+      <p class="subtitle">Local Step-by-Step Recorder</p>
+    </header>
+
+    <!-- Console Panel -->
+    <section class="console-card">
+      <div class="status-indicator">
+        <span class="status-pulse" id="status-pulse"></span>
+        <span class="status-text" id="status-text">System Idle</span>
+      </div>
+      
+      <div class="console-actions">
+        <button id="btn-toggle-record" class="btn btn-primary">
+          <span class="btn-icon">⏺</span>
+          <span class="btn-label" id="record-btn-label">Record Workflow</span>
+        </button>
+        <button id="btn-clear" class="btn btn-secondary" title="Clear recorded steps">
+          Clear
+        </button>
+      </div>
+    </section>
+
+    <!-- Steps Timeline Area -->
+    <main class="timeline-container">
+      <div class="welcome-view" id="welcome-view">
+        <div class="welcome-art">🔍</div>
+        <h2>No steps recorded yet</h2>
+        <p>Click <strong>Record Workflow</strong> and navigate any web page. Every click and input change will compile here locally.</p>
+        <div class="features-list">
+          <div class="feature-item">
+            <span class="feature-icon">🛡️</span>
+            <span>100% Offline & Private</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">📸</span>
+            <span>Auto Visual Snapshots</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">📑</span>
+            <span>Interactive PDF & Wiki Exports</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps-timeline-wrapper" id="steps-timeline-wrapper" style="display: none;">
+        <!-- Dynamic Document Title Card -->
+        <section class="title-card">
+          <label class="title-label" for="workflow-title-input">Document Title</label>
+          <input type="text" id="workflow-title-input" class="workflow-title-input" placeholder="Workflow Guide Title..." value="">
+        </section>
+
+        <div class="steps-timeline" id="steps-timeline">
+          <!-- Steps will be injected dynamically here -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Action Tray -->
+    <footer class="export-tray" id="export-tray" style="display: none;">
+      <div class="divider"></div>
+      <div class="export-actions">
+        <button id="btn-export-markdown" class="btn btn-secondary btn-full">
+          <span class="btn-icon">📝</span> Export Markdown
+        </button>
+        <button id="btn-export-pdf" class="btn btn-primary btn-full">
+          <span class="btn-icon">📄</span> Export PDF
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Load utilities, storage controller, and dashboard controller -->
+  <script src="utils/messaging.js"></script>
+  <script src="utils/storage.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

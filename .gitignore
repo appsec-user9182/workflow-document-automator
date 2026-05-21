@@ -1,0 +1,33 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails and files that can be recreated
+Icon\r
+._*
+
+# Editor and IDE configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Logs and runtime databases
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================================================================
+# SECURITY WARNING: Workflow Document Automator Local Captures
+# =========================================================================
+# By default, we recommend keeping training data containing your raw captured 
+# screenshots private. If you have recorded real workflows containing sensitive
+# personal info (like Netflix job applications, signup screens, or IPs/queries),
+# uncomment the line below to prevent them from being pushed to a public repo.
+training data/
+# =========================================================================

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Workflow Document Automator",
+  "version": "1.0.0",
+  "description": "Locally records mouse clicks, text inputs, and dropdown selections to automatically compile PDF and Markdown manuals.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "sidePanel",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/service-worker.js"
+  },
+  "action": {
+    "default_title": "Open Workflow Automator"
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/utils/messaging.js", "src/content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

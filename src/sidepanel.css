@@ -1,0 +1,590 @@
+/* Styling Tokens - Cozy Light Paper Coffee-Shop Aesthetic */
+:root {
+  --font-serif: 'Georgia', 'Playfair Display', Cambria, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+
+  /* Cozy Warm Color Palette */
+  --bg-app: #fcfaf7;              /* Warm cream paper */
+  --bg-card: #ffffff;             /* Book white */
+  --border-glass: #e9e4db;        /* Soft sandy border */
+  --border-focus: #8b5a2b;        /* Rich roasted coffee brown */
+  
+  --text-primary: #2d2621;        /* Deep espresso charcoal */
+  --text-secondary: #74685e;      /* Roasted hazelnut */
+  --text-muted: #a3978b;          /* Soft warm gray sand */
+
+  --accent-coffee: #8b5a2b;       /* Pure roasted brown */
+  --accent-caramel: #b45309;      /* Warm cinnamon amber */
+  --accent-gradient: linear-gradient(135deg, #8b5a2b 0%, #b45309 100%);
+  
+  --status-active: #dc2626;       /* Warm alert red */
+  --status-idle: #74685e;
+  --status-success: #15803d;      /* Deep evergreen */
+  --status-inserting: #d97706;    /* Amber warm glow */
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 100%;
+  position: relative;
+  /* Soft warm glowing ambient gradient background */
+  background-image: radial-gradient(circle at top right, rgba(139, 92, 26, 0.04) 0%, transparent 60%);
+}
+
+/* Header */
+.app-header {
+  padding: 20px 20px 16px 20px;
+  background: rgba(252, 250, 247, 0.9);
+  border-bottom: 1px solid var(--border-glass);
+  backdrop-filter: blur(10px);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--accent-gradient);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(139, 92, 26, 0.3);
+}
+
+.logo-area h1 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+/* Console Card (Record Button Panel) */
+.console-card {
+  margin: 16px;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 2px 10px rgba(45, 38, 33, 0.04);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.status-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--status-idle);
+}
+
+.status-pulse.recording {
+  background-color: var(--status-active);
+  box-shadow: 0 0 8px var(--status-active);
+  animation: pulse 1.5s infinite alternate;
+}
+
+.status-pulse.inserting {
+  background-color: var(--status-inserting);
+  box-shadow: 0 0 8px var(--status-inserting);
+  animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.5; }
+  100% { transform: scale(1.2); opacity: 1; }
+}
+
+.console-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Buttons */
+.btn {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(139, 92, 26, 0.15);
+}
+
+.btn-primary:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(139, 92, 26, 0.25);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary.recording {
+  background: var(--status-active);
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.15);
+}
+
+.btn-primary.recording:hover {
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+}
+
+.btn-primary.inserting {
+  background: var(--status-inserting);
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.15);
+}
+
+.btn-primary.inserting:hover {
+  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
+}
+
+.btn-secondary {
+  background: #fbf9f6;
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: #f5efe6;
+  border-color: rgba(139, 92, 26, 0.2);
+}
+
+.btn-full {
+  flex: 1;
+}
+
+#btn-toggle-record {
+  flex: 1;
+}
+
+/* Scrollable Timeline Area */
+.timeline-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-glass) transparent;
+}
+
+.timeline-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.timeline-container::-webkit-scrollbar-thumb {
+  background: var(--border-glass);
+  border-radius: 2px;
+}
+
+/* Welcome view */
+.welcome-view {
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60%;
+  animation: fadeIn var(--transition-normal);
+}
+
+.welcome-art {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  opacity: 0.9;
+  filter: drop-shadow(0 2px 5px rgba(139, 92, 26, 0.1));
+}
+
+.welcome-view h2 {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.welcome-view p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  max-width: 250px;
+  margin-bottom: 24px;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background: #ffffff;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-glass);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  box-shadow: 0 1px 3px rgba(45, 38, 33, 0.02);
+}
+
+.feature-icon {
+  font-size: 0.9rem;
+}
+
+/* Steps Timeline Elements */
+.steps-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* Tight timeline margin to allow clean insert dividers */
+  padding-bottom: 120px; /* Space for sticky footer tray */
+}
+
+/* Single Step Card styling */
+.step-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: slideUp var(--transition-normal) forwards;
+  box-shadow: 0 1px 4px rgba(45, 38, 33, 0.02);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.step-badge {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.75rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-type-pill {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.step-type-pill.click {
+  background: #fdf2f2;
+  border: 1px solid #fca5a5;
+  color: #dc2626;
+}
+
+.step-type-pill.input {
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  color: #d97706;
+}
+
+.btn-delete-step {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px dashed transparent;
+}
+
+.btn-delete-step:hover {
+  color: var(--status-active);
+  background: #fff5f5;
+  border-color: rgba(220, 38, 38, 0.2);
+}
+
+/* Edit Form inside card */
+.step-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-input-title {
+  background: #fcfbf9;
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  width: 100%;
+  transition: all var(--transition-fast);
+}
+
+.step-input-title:focus {
+  border-color: var(--border-focus);
+  outline: none;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(139, 92, 26, 0.08);
+}
+
+.step-meta-code {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  word-break: break-all;
+  background: #faf8f5;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border-left: 2px solid var(--border-glass);
+}
+
+/* Interactive Click Screenshot Frame */
+.step-screenshot-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-glass);
+  background: #000000;
+  aspect-ratio: 16/10;
+}
+
+.step-screenshot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Absolute click marker coordinates overlay */
+.click-target-marker {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 3px solid #dc2626; /* Thick outline for perfect prints */
+  background: rgba(220, 38, 38, 0.15);
+  pointer-events: none;
+  box-shadow: 0 0 6px #dc2626;
+}
+
+/* Splicing Timeline Insert Dividers */
+.insert-timeline-divider {
+  height: 22px;
+  margin: -11px 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.insert-timeline-divider::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background: var(--accent-caramel);
+  opacity: 0;
+  transition: opacity var(--transition-fast) ease;
+}
+
+.insert-timeline-divider:hover::before {
+  opacity: 0.4;
+}
+
+.btn-insert-here {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+  transition: all var(--transition-fast) ease;
+  background: #ffffff;
+  border: 1px solid var(--border-glass);
+  color: var(--accent-coffee);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(45, 38, 33, 0.05);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.insert-timeline-divider:hover .btn-insert-here {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.btn-insert-here:hover {
+  background: #fbf9f6;
+  border-color: var(--accent-coffee);
+}
+
+/* Active Inserting indicator on timeline */
+.inserting-focus-bar {
+  text-align: center;
+  padding: 10px;
+  background: #fffbeb;
+  border: 1px dashed #fbbf24;
+  border-radius: var(--radius-md);
+  margin: 10px 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #b45309;
+  animation: fadeIn var(--transition-normal);
+}
+
+/* Bottom Action Tray (Export triggers) */
+.export-tray {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(252, 250, 247, 0.95);
+  backdrop-filter: blur(15px);
+  border-top: 1px solid var(--border-glass);
+  padding: 16px;
+  z-index: 10;
+  box-shadow: 0 -4px 15px rgba(45, 38, 33, 0.04);
+}
+
+.export-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Editable Title Card */
+.title-card {
+  margin: 16px 0 8px 0;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 8px rgba(45, 38, 33, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: fadeIn var(--transition-normal);
+}
+
+.title-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.workflow-title-input {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 2px 0 4px 0;
+  outline: none;
+  transition: border-bottom-color var(--transition-fast);
+}
+
+.workflow-title-input:focus {
+  border-bottom-color: var(--border-focus);
+}
+
